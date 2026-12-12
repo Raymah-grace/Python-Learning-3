@@ -24,11 +24,27 @@ while running:
         pages = 0
 
         while pages < 1 or pages > 500:
-            pages =int(input("pages per copy: "))
+            pages =input("pages per copy: ")
+
+            if pages.isdigit():
+                pages = int(pages)
+            else:
+                print("invalid pages!") 
+
+                pages = 0
+
+            
 
         copies = 0
         while copies < 1 or copies > 100:
-            copies =int(input("copies: "))    
+            copies =input("copies: ")
+
+            if copies.isdigit(): 
+                copies = int(copies) 
+            else:
+                print("invalid copies!")  
+                copies = 0
+
 
 
         # TODO 2: Read mode (B/C) and binding (Y/N). 
@@ -38,9 +54,17 @@ while running:
         while read_mode != "B" and read_mode != "C":
             read_mode = input("read_mode B/C: ").strip().upper()
 
+            if read_mode !="B" and read_mode !="C":
+                print("invalid read_mode!Enter B or C")
+                
+
+
         binding = "" 
         while binding != "Y" and binding != "N":
             binding = input("binding Y/N: ").strip().upper()
+            if binding != "Y" and binding != "N":
+                print ("invalid binding! Enter Y or N")
+
 
       
 
