@@ -19,8 +19,11 @@ def print_receipt(printed, subtotal, discount, binding_cost, total):
     Total: KES N
     """
     # TODO R1
-    pass
-
+    print(f"Printed_pages: {printed}")
+    print(f"Printing: KES {subtotal}")
+    print(f"Discount: KES {discount}")
+    print(f"Binding: KES {binding_cost}")
+    print(f"Total: KES {total}")
 
 def print_labels(copies):
     """Print one collection label per copy, as `Copy i of n`.
@@ -28,7 +31,10 @@ def print_labels(copies):
     Use a for loop over range(1, copies + 1).
     """
     # TODO R2
-    pass
+    for number in range(1, copies + 1):
+        print(f"copy {number} of {copies}")
+
+    
 
 
 def print_summary(orders, pages, revenue):
@@ -39,4 +45,7 @@ def print_summary(orders, pages, revenue):
     Revenue: KES N
     """
     # TODO R3
-    pass
+    print(f"orders: {orders}")
+    print(f"pages: {pages}")
+    print(f"revenue: KES {revenue}")
+

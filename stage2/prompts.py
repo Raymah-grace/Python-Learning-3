@@ -17,12 +17,30 @@ def read_int_in_range(prompt, low, high):
 
     Hint — the `while True:` + `return` pattern is clean here:
         while True:
+            try:
+
+                value = int(input(prompt))
+                if low <= value <= high:
+                    return value
+                else   
+  
+    """
+    # TODO P1
+    while True:
+        try:
             value = int(input(prompt))
             if low <= value <= high:
                 return value
-    """
-    # TODO P1
-    pass
+
+            else:
+                 print("enter a number within the allowed range.") 
+
+        except ValueError:
+            print("invalid input. Enter a whole number") 
+                          
+
+
+           
 
 
 def read_choice(prompt, valid):
@@ -32,10 +50,22 @@ def read_choice(prompt, valid):
     letters, e.g. "BC" for mode or "YN" for binding. Return the chosen letter.
     """
     # TODO P2
-    pass
+
+    while True:
+        choice = input(prompt).strip().upper()
+
+        if len(choice) == 1 and choice in valid:
+            return choice
+        else:
+            print("invalid input. try again") 
+
+    
 
 
 def read_menu_choice():
     """Print the menu and return the user's raw choice string."""
     # TODO P3: print the three menu lines, then return input("Choice: ").strip()
-    pass
+    print("1.New order")
+    print("2.Session summary")
+    print("0.Exit")
+    return input("choice: ").strip()

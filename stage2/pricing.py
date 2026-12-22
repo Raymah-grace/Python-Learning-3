@@ -17,7 +17,11 @@ BULK_THRESHOLD = 100
 def printed_pages(pages, copies):
     """Return the total printed pages for an order (pages per copy × copies)."""
     # TODO F1: return pages * copies
-    pass
+    return pages * copies
+
+
+
+   
 
 
 def printing_subtotal(printed, mode):
@@ -26,7 +30,15 @@ def printing_subtotal(printed, mode):
     mode is "B" (black-and-white, BW_RATE) or "C" (colour, COLOUR_RATE).
     """
     # TODO F2: choose the rate with if/else, then return printed * rate
-    pass
+    if mode == "B":
+        rate = BW_RATE
+        
+    else:
+        rate = COLOUR_RATE
+
+    return printed * rate   
+
+    
 
 
 def bulk_discount(subtotal, printed):
@@ -37,7 +49,12 @@ def bulk_discount(subtotal, printed):
     subtotal // 10.
     """
     # TODO F3
-    pass
+    if printed >= BULK_THRESHOLD:
+        return subtotal // 10
+
+    else:
+        return 0    
+
 
 
 def binding_charge(copies, binding):
@@ -47,13 +64,18 @@ def binding_charge(copies, binding):
     (Note: this is per copy, not a single flat fee.)
     """
     # TODO F4
-    pass
+    if binding == "Y":
+        return copies * BINDING_RATE
+    else:
+        return 0
+
 
 
 def order_total(subtotal, discount, binding_cost):
     """Return the order total: subtotal − discount + binding cost."""
     # TODO F5
-    pass
+    return subtotal - discount + binding_cost
+    
 
 
 def price_order(pages, copies, mode, binding):
@@ -67,4 +89,11 @@ def price_order(pages, copies, mode, binding):
     """
     # TODO F6: call printed_pages, printing_subtotal, bulk_discount,
     # binding_charge and order_total, then return the five results as a tuple.
-    pass
+    printed = printed_pages(pages, copies)
+    subtotal =printing_subtotal(printed, mode)
+    discount=bulk_discount(subtotal, printed)
+    binding_cost = binding_charge(copies, binding)
+    total = order_total(subtotal, discount, binding_cost)
+
+    return printed ,subtotal, discount, binding_cost, total
+

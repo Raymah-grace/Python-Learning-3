@@ -29,13 +29,32 @@ def run_order():
     # TODO M2: read mode with prompts.read_choice(prompt, "BC") and
     #          binding with prompts.read_choice(prompt, "YN")
     # TODO M3: call pricing.price_order(pages, copies, mode, binding) and
-    #          unpack its five returned values
+    #          unpack its five returned value   s
     # TODO M4: call receipt.print_receipt(...) then receipt.print_labels(copies)
     # TODO M5: return (printed, total)
-    pass
+     
+
+    pages = prompts.read_int_in_range("Enter pages: ", 1, 500)
+    copies = prompts.read_int_in_range("Enter copies: ",1, 100)
+
+    mode =prompts.read_choice("choose printing mode(B/C): ","BC")
+    binding =prompts.read_choice("do you want binding(Y/N) ","YN")
 
 
-def main():
+    printed, subtotal, discount, binding_cost,total = pricing.price_order(pages, copies, mode, binding)
+
+    receipt.print_receipt(printed, subtotal, discount, binding_cost, total)
+    receipt.print_labels(copies)
+
+    return printed, total
+
+
+
+
+    
+
+    
+def main(): 
     """Run the menu loop and keep the session accumulators."""
     completed_orders = 0
     session_pages = 0
@@ -50,7 +69,12 @@ def main():
             # TODO M6: call run_order(); unpack its (printed, total) result and
             # add to the THREE accumulators exactly once. Keep the totals here,
             # not inside run_order().
-            pass
+            printed, total = run_order()
+
+            completed_orders += 1
+            session_pages += printed
+            session_revenue += total
+
         elif choice == "2":
             receipt.print_summary(completed_orders, session_pages, session_revenue)
         elif choice == "0":
